@@ -1,6 +1,7 @@
 # UC1 – Validate First Name
 # UC2 – Validate Last Name
 # UC3 – Validate Email
+# UC4 – Validate Mobile Number
 
 import re
 
@@ -13,6 +14,7 @@ class UserRegistration:
 
     NAME_PATTERN = re.compile(r'^[A-Z][a-zA-Z]{2,}$')
     EMAIL_PATTERN = re.compile(r'^[a-zA-Z0-9]+[._%+-]?[a-zA-Z0-9]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$')
+    MOBILE_PATTERN = re.compile(r'^[0-9]{1,3}\s[0-9]{10}$')
 
     def validate_first_name(self, first_name: str) -> bool:
         if not first_name or not first_name.strip():
@@ -33,11 +35,21 @@ class UserRegistration:
     def validate_email(self, email: str) -> bool:
         if not email or not email.strip():
             raise ValidationError("Email cannot be empty.")
-
         email = email.strip()
-
         if not self.EMAIL_PATTERN.fullmatch(email):
             raise ValidationError("Invalid email format.")
+        return True
+
+    def validate_mobile_number(self, mobile: str) -> bool:
+        if not mobile or not mobile.strip():
+            raise ValidationError("Mobile number cannot be empty.")
+
+        mobile = mobile.strip()
+
+        if not self.MOBILE_PATTERN.fullmatch(mobile):
+            raise ValidationError(
+                "Mobile number must be in format: <country_code> <10-digit-number> (e.g., 91 9876543210)."
+            )
 
         return True
 
@@ -49,10 +61,12 @@ def main():
         first_name = input("Enter First Name: ")
         last_name = input("Enter Last Name: ")
         email = input("Enter Email: ")
+        mobile = input("Enter Mobile Number: ")
 
         validator.validate_first_name(first_name)
         validator.validate_last_name(last_name)
         validator.validate_email(email)
+        validator.validate_mobile_number(mobile)
 
         print("Valid User Details ✅")
 
