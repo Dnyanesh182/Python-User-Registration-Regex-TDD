@@ -1,4 +1,5 @@
 # UC1 – Validate First Name
+# UC2 – Validate Last Name
 
 import re
 
@@ -24,17 +25,34 @@ class UserRegistration:
 
         return True
 
+    def validate_last_name(self, last_name: str) -> bool:
+        if not last_name or not last_name.strip():
+            raise ValidationError("Last name cannot be empty.")
+
+        last_name = last_name.strip()
+
+        if not self.NAME_PATTERN.fullmatch(last_name):
+            raise ValidationError(
+                "Last name must start with a capital letter and have at least 3 alphabets."
+            )
+
+        return True
+
 
 def main():
     validator = UserRegistration()
 
     try:
         first_name = input("Enter First Name: ")
+        last_name = input("Enter Last Name: ")
+
         validator.validate_first_name(first_name)
-        print("Valid First Name ✅")
+        validator.validate_last_name(last_name)
+
+        print("Valid User Details ✅")
 
     except ValidationError as error:
-        print(f"Invalid First Name ❌ | Reason: {error}")
+        print(f"Invalid Input ❌ | Reason: {error}")
 
 
 if __name__ == "__main__":
