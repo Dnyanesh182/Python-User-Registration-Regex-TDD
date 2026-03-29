@@ -4,6 +4,7 @@
 # UC4 – Validate Mobile Number
 # UC5 – Validate Password Rule 1
 # UC6 – Validate Password Rule 2
+# UC7 – Validate Password Rule 3
 
 import re
 
@@ -18,6 +19,7 @@ class UserRegistration:
     EMAIL_PATTERN = re.compile(r'^[a-zA-Z0-9]+[._%+-]?[a-zA-Z0-9]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$')
     MOBILE_PATTERN = re.compile(r'^[0-9]{1,3}\s[0-9]{10}$')
     UPPERCASE_PATTERN = re.compile(r'[A-Z]')
+    DIGIT_PATTERN = re.compile(r'[0-9]')
 
     def validate_first_name(self, first_name: str) -> bool:
         if not first_name or not first_name.strip():
@@ -64,6 +66,10 @@ class UserRegistration:
         # UC6 – At least one uppercase letter
         if not self.UPPERCASE_PATTERN.search(password):
             raise ValidationError("Password must contain at least one uppercase letter.")
+
+        # UC7 – At least one numeric digit
+        if not self.DIGIT_PATTERN.search(password):
+            raise ValidationError("Password must contain at least one numeric digit.")
 
         return True
 
