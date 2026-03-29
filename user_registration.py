@@ -2,6 +2,7 @@
 # UC2 – Validate Last Name
 # UC3 – Validate Email
 # UC4 – Validate Mobile Number
+# UC5 – Validate Password Rule 1
 
 import re
 
@@ -43,13 +44,19 @@ class UserRegistration:
     def validate_mobile_number(self, mobile: str) -> bool:
         if not mobile or not mobile.strip():
             raise ValidationError("Mobile number cannot be empty.")
-
         mobile = mobile.strip()
-
         if not self.MOBILE_PATTERN.fullmatch(mobile):
-            raise ValidationError(
-                "Mobile number must be in format: <country_code> <10-digit-number> (e.g., 91 9876543210)."
-            )
+            raise ValidationError("Mobile number must be in format: <country_code> <10-digit-number> (e.g., 91 9876543210).")
+        return True
+
+    def validate_password(self, password: str) -> bool:
+        if not password or not password.strip():
+            raise ValidationError("Password cannot be empty.")
+
+        password = password.strip()
+
+        if len(password) < 8:
+            raise ValidationError("Password must be at least 8 characters long.")
 
         return True
 
@@ -62,11 +69,13 @@ def main():
         last_name = input("Enter Last Name: ")
         email = input("Enter Email: ")
         mobile = input("Enter Mobile Number: ")
+        password = input("Enter Password: ")
 
         validator.validate_first_name(first_name)
         validator.validate_last_name(last_name)
         validator.validate_email(email)
         validator.validate_mobile_number(mobile)
+        validator.validate_password(password)
 
         print("Valid User Details ✅")
 
