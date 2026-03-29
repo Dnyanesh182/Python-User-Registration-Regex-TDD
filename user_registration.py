@@ -5,6 +5,7 @@
 # UC5 – Validate Password Rule 1
 # UC6 – Validate Password Rule 2
 # UC7 – Validate Password Rule 3
+# UC8 – Validate Password Rule 4
 
 import re
 
@@ -20,6 +21,7 @@ class UserRegistration:
     MOBILE_PATTERN = re.compile(r'^[0-9]{1,3}\s[0-9]{10}$')
     UPPERCASE_PATTERN = re.compile(r'[A-Z]')
     DIGIT_PATTERN = re.compile(r'[0-9]')
+    SPECIAL_PATTERN = re.compile(r'[^a-zA-Z0-9]')  # any non-alphanumeric
 
     def validate_first_name(self, first_name: str) -> bool:
         if not first_name or not first_name.strip():
@@ -70,6 +72,11 @@ class UserRegistration:
         # UC7 – At least one numeric digit
         if not self.DIGIT_PATTERN.search(password):
             raise ValidationError("Password must contain at least one numeric digit.")
+
+        # UC8 – Exactly one special character
+        special_chars = self.SPECIAL_PATTERN.findall(password)
+        if len(special_chars) != 1:
+            raise ValidationError("Password must contain exactly one special character.")
 
         return True
 
